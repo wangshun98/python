@@ -25,6 +25,16 @@ cache/uob_pcf_88329556_YYYY-MM-DD.json
 
 A later run for the same date reuses that file unless `--refresh` is passed. Cached JSON is gitignored.
 
+## Pandas
+
+```bash
+pip install -r requirements.txt
+python3 pcf_to_pandas.py cache/uob_pcf_88329556_2026-12-28.json
+python3 pcf_to_pandas.py
+```
+
+`pcf_frames()` returns two DataFrames: one summary row for the fund, and one holdings row per `result` item. Dates become pandas timestamps, and quantity, amount, NAV, price, and weight strings become numbers. With no path, the script concatenates every cached PCF file.
+
 ## TLS
 
 `www.uobam.com.tw` currently serves only its leaf certificate. The public intermediate CA is included at `certs/chunghwa-telecom-gcc-r46-ov-tls-ca-2025.pem` so verification succeeds when the local trust store does not already have it.
