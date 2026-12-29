@@ -8,9 +8,12 @@ Download the UOB Taiwan ETF PCF JSON for fund `88329556` (ticker `00918`) and ca
 python3 download_pcf.py
 python3 download_pcf.py --date 2026-12-28
 python3 download_pcf.py --date 2026-12-28 --refresh
+python3 download_pcf.py --history
 ```
 
 `--date` defaults to today in Asia/Taipei. The live API expects `pcfDate` as `YYYY/MM/DD`. If that announce date has no PCF (weekend, holiday, or not yet published), the site returns the latest available PCF.
+
+`--history` walks every weekday from 2023-12-01 through today in Asia/Taipei. It skips dates that already have a cache file, waits a random 5 to 15 seconds between live requests, and saves a response only when the payload `announce` date matches the requested date. Holiday or unpublished dates are logged and left uncached. HTTP 403, HTTP 429, or repeated failures stop the run.
 
 ## Cache
 
